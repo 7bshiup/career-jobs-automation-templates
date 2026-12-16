@@ -1,0 +1,19 @@
+[
+  "companies",
+  "country",
+  "directorySystems",
+  "includeDescription",
+  "includeUnknownCountry",
+  "keyword",
+  "maxJobs",
+  "maxJobsPerCompany",
+  "newJobsOnly",
+  "postedWithinDays",
+  "recruiteeTokens",
+  "remoteOnly",
+  "removeContactDetails",
+  "requestTimeoutSecs",
+  "searchDescriptions",
+  "systems",
+  "useDirectory"
+]

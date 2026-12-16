@@ -156,13 +156,19 @@ def check_workflow(label: str, wf: dict, schema_fields: set[str]) -> list[str]:
     return errors
 
 
+def input_fields() -> set[str]:
+    # The standalone templates repository ships field names, without the Actor source.
+    fields = json.loads((HERE / "input-fields.json").read_text(encoding="utf-8"))
+    if not isinstance(fields, list) or not fields or not all(isinstance(k, str) and k for k in fields):
+        raise ValueError("invalid input-fields.json")
+    return set(fields)
+
+
 def check_folder(root: Path) -> tuple[list[str], int]:
     errors, checked = [], 0
-    schema_fields = set()
-    if INPUT_SCHEMA.exists():
-        schema_fields = set(json.loads(INPUT_SCHEMA.read_text())["properties"])
-    else:
-        errors.append(f"actor input schema not found at {INPUT_SCHEMA}")
+    schema_fields = input_fields()
+    if INPUT_SCHEMA.exists() and schema_fields != set(json.loads(INPUT_SCHEMA.read_text())["properties"]):
+        errors.append("input-fields.json differs from the Actor schema")
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix not in TEXT_SUFFIXES:
             continue
@@ -195,7 +201,7 @@ def self_test() -> int:
     """Plant one fault per check in a copy of a good workflow; each must be reported."""
     good_path = next(HERE.glob("n8n-*/workflow.json"))
     good = json.loads(good_path.read_text())
-    schema_fields = set(json.loads(INPUT_SCHEMA.read_text())["properties"])
+    schema_fields = input_fields()
     assert not check_workflow("good", good, schema_fields), check_workflow("good", good, schema_fields)
 
     def mutated(fn):
@@ -226,7 +232,7 @@ def self_test() -> int:
         "inline secret": '{"apiToken": "' + "s3cr3tvalue99" + '"}',
         "placeholder": "Authorization: Bearer YOUR_TOKEN",
         "channel placeholder": '"value": "PASTE_SLACK_CHANNEL_ID"',
-        "sheet id": '"value": "1UjZNjLLpzlGp_noSqp30me6RQw24w1-y-BlX5wg3aOM"',
+        "sheet id": '"value": "1UjZNjLLpzlGp_noSqp30' + 'me6RQw24w1-y-BlX5wg3aOM"',
     }
     failed += [k for k, t in text_cases.items() if not scan_text(k, t)]
     clean = ['"id": "3f1c2b9e-0d4a-4c1b-9a77-2e5d6f8a9b10"', "actor go8YB1qv3eEb4IU4J", "improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper",

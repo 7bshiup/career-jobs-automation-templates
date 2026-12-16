@@ -1,8 +1,8 @@
 # Weekly hiring signals to Google Sheets (n8n)
 
-Every Monday this reads the roles your watchlist companies published in the last 7 days, using the Apify actor [career-site-jobs](https://apify.com/improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper). It writes them to Google Sheets: one tab of jobs and one tab of per-company signals. It works with Greenhouse, Lever, Ashby, Workable, Personio and Recruitee boards. Typical uses are tracking competitors' hiring, recruiter and sales lead lists, and investor watchlists.
+Every Monday this reads the roles your watchlist companies published in the last 7 days, using the Apify actor [Personio Jobs Scraper](https://apify.com/improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper). It writes them to Google Sheets: one tab of jobs and one tab of per-company signals. It works with Greenhouse, Lever, Ashby, Workable, Personio and Recruitee boards. Typical uses are tracking competitors' hiring, recruiter and sales lead lists, and investor watchlists.
 
-Disclosure: built and sold by the actor's owner. The actor is paid ($0.003 per job returned on Apify's Free and Starter plans, less on higher plans), and that money goes to the person who wrote this template.
+Disclosure: built and sold by the actor's owner. The actor is paid ($0.003 per job returned at the base rate, less on higher tiers), and that money goes to the person who wrote this template.
 
 File: `workflow.json`. In n8n, open a new workflow, then paste the file contents or use *Import from File*.
 

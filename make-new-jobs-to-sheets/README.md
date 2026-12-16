@@ -1,8 +1,8 @@
 # New jobs at target companies to Google Sheets, with an optional Slack digest (Make)
 
-When a scheduled Apify task of the actor [career-site-jobs](https://apify.com/improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper) finishes, Make adds that run's new jobs to a Google Sheet and can post a short digest to Slack. It works with Greenhouse, Lever, Ashby, Workable, Personio and Recruitee boards.
+When a scheduled Apify task of the actor [Personio Jobs Scraper](https://apify.com/improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper) finishes, Make adds that run's new jobs to a Google Sheet and can post a short digest to Slack. It works with Greenhouse, Lever, Ashby, Workable, Personio and Recruitee boards.
 
-Disclosure: built and sold by the actor's owner. The actor is paid ($0.003 per job returned on Apify's Free and Starter plans, less on higher plans), and that money goes to the person who wrote this template.
+Disclosure: built and sold by the actor's owner. The actor is paid ($0.003 per job returned at the base rate, less on higher tiers), and that money goes to the person who wrote this template.
 
 **This folder contains no blueprint file.** A Make blueprint stores Make's internal module identifiers and connection metadata. Those can only be checked by building the scenario in Make and exporting it, and this template was written without using a Make account. Rather than ship a blueprint that might not import, the steps below set the scenario up module by module. The module names come from Make's Apify app page (apps.make.com/apify) and Apify's Make guide (docs.apify.com/platform/integrations/make). Field labels in Make's editor may differ slightly.
 
@@ -48,7 +48,7 @@ Create a sheet with this header row: `id`, `company`, `title`, `location`, `coun
 
 ### C. Make scenario, module by module
 
-1. **Apify → Watch Task Runs.** *Connection*: create one and paste the Apify token into *API token*. *Webhook name*: for example `career-site-jobs new jobs`. Then choose the task from step A. Make's app page labels this field *Actor*; choose your task there.
+1. **Apify → Watch Task Runs.** *Connection*: create one and paste the Apify token into *API token*. *Webhook name*: for example `Personio Jobs Scraper new jobs`. Then choose the task from step A. Make's app page labels this field *Actor*; choose your task there.
 2. **Filter** on the link after module 1. Label: `Succeeded only`. Condition: module 1's run *Status* is equal to (text) `SUCCEEDED`.
 3. **Apify → Get Dataset Items.** *Connection*: the same one. *Dataset ID*: map the run's default dataset ID from module 1 (`defaultDatasetId` in the run object). *Format*: JSON. *Limit*: at least the task's `maxJobs` (200). *Offset*: 0. Leave *Data transformation* at its default.
 4. **Google Sheets → Add a Row.** Connect Google, pick the spreadsheet and the sheet, and set that the table contains headers. Map each column to the field of the same name from module 3: `id`, `company`, `title`, `location`, `country`, `remote`, `salary_min`, `salary_max`, `salary_currency`, `posted_at`, `url`.

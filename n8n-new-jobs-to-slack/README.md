@@ -1,8 +1,8 @@
 # New jobs at target companies to Slack (n8n)
 
-Every morning this asks the Apify actor [career-site-jobs](https://apify.com/improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper) for jobs that appeared since its last run at the companies you list, and posts them to a Slack channel. It works with Greenhouse, Lever, Ashby, Workable, Personio and Recruitee boards.
+Every morning this asks the Apify actor [Personio Jobs Scraper](https://apify.com/improved_gravity_qb7/greenhouse-lever-ashby-personio-jobs-scraper) for jobs that appeared since its last run at the companies you list, and posts them to a Slack channel. It works with Greenhouse, Lever, Ashby, Workable, Personio and Recruitee boards.
 
-Disclosure: built and sold by the actor's owner. The actor is paid ($0.003 per job returned on Apify's Free and Starter plans, less on higher plans), and that money goes to the person who wrote this template.
+Disclosure: built and sold by the actor's owner. The actor is paid ($0.003 per job returned at the base rate, less on higher tiers), and that money goes to the person who wrote this template.
 
 File: `workflow.json`. In n8n, open a new workflow, then paste the file contents or use *Import from File*.
 
